@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,7 +30,7 @@ public class SmiStatsController {
     @Value("${stats.enable}")
     private Boolean enable;
 
-    @Value("file:resources/graphs.html")
+    @Value("classpath:graphs.html")
     private Resource graphs;
 
     @GetMapping
@@ -61,6 +62,7 @@ public class SmiStatsController {
 
         HttpHeaders httpHeaders = new HttpHeaders();
 
+        httpHeaders.setContentType(MediaType.TEXT_HTML);
         httpHeaders.setContentLength(graphs.contentLength());
         return new ResponseEntity<>(graphs, httpHeaders, HttpStatus.OK);
     }
