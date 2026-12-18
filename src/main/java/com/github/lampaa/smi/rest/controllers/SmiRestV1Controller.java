@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.xml.bind.JAXBException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.servlet.HandlerMapping;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import javax.xml.stream.XMLStreamException;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -22,7 +23,8 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping({"/v1"}) // current api
+// JSON only: JAXB is on the classpath, so Spring would otherwise answer browsers (Accept: application/xml) with XML
+@RequestMapping(value = "/v1", produces = MediaType.APPLICATION_JSON_VALUE) // current api
 public class SmiRestV1Controller {
     @GetMapping
     @ApiResponse(description = "Get all log")
