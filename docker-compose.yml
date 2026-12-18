@@ -1,8 +1,14 @@
-version: "3"
-
 services:
   smi:
-    runtime: nvidia
-    image: lampa/smi-rest:0.0.2
+    build: .
+    image: smi-rest:0.1.0
+    restart: unless-stopped
     ports:
       - 8176:8176
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [utility]

@@ -13,11 +13,11 @@ Smi Rest - сервис для получения данных GPU в удобн
 
 * Собрать проект `maven package`
 * Или загрузить последний релиз https://github.com/lampaa/nvidia-smi-rest/releases/latest
-* Запустить 'java -jar smirest-0.0.2.jar'
+* Запустить 'java -jar smirest-0.1.0.jar'
 
 **С Докером**
 
-1. Запустить `docker-compose -d up`
+1. Запустить `docker compose up -d`
 
 **REST API**
 
@@ -35,7 +35,7 @@ Smi Rest - сервис для получения данных GPU в удобн
 <dependency>
     <groupId>com.github.lampaa</groupId>
     <artifactId>smirest</artifactId>
-    <version>0.0.2</version>
+    <version>0.1.0</version>
 </dependency>
 ```
 
