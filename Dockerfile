@@ -2,7 +2,7 @@
 
 # build the jar in its own stage so only the jar is copied into the final image; the jar is platform independent so
 #   build it on the build platform
-FROM --platform=$BUILDPLATFORM maven:3.9-eclipse-temurin-25 AS build
+FROM --platform=$BUILDPLATFORM maven:3.10-eclipse-temurin-25 AS build
 
 WORKDIR /build
 COPY pom.xml .
